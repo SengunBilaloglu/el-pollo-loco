@@ -1,17 +1,14 @@
 let canvas;
-let ctx; //canvas
-let character = new Character();
-let enemies=[
-    new Chicken(),
-    new Chicken(),
-    new Chicken()
-]
+// let ctx; //canvas
+let world;
 
 function init() {
     canvas = document.getElementById("canvas");
-    ctx = canvas.getContext("2d");
+    world=new World( canvas);
+
+    // ctx = canvas.getContext("2d");
     
-    console.log("My character is",character);
-    
+    console.log("My character is", world.character);
+
 
 }
