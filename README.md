@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # El Pollo Loco
 
 El Pollo Loco is a browser-based jump-and-run game. As the hero behind the action, you control the game logic, collect items, defeat enemies, and defeat the chicken boss.
