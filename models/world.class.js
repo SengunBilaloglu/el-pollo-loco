@@ -8,6 +8,9 @@ class World {
     clouds=[
         new Cloud()
     ]
+    backgroundObjects=[
+        new BackgroundObject("./img/5_background/layers/1_first_layer/1.png")
+    ]
     canvas;
     ctx;
 
@@ -35,5 +38,10 @@ class World {
         requestAnimationFrame(function () {
             self.draw();
         });
+    }
+
+    addToMap(movingObj){
+         this.ctx.drawImage(movingObj.img, movingObj.x, movingObj.y, movingObj.width, movingObj.height);
+
     }
 }
