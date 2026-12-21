@@ -5,11 +5,13 @@ class World {
         new Chicken(),
         new Chicken()
     ];
+    canvas;
     ctx;
 
 
     constructor(canvas) {
         this.ctx = canvas.getContext("2d");
+        this.canvas=canvas;
         this.draw();
     }
 
