@@ -1,3 +1,6 @@
+<img src="./img/9_intro_outro_screens/start/startscreen_1.png" alt="logo" width="500">
+
+
 # El Pollo Loco
 
 El Pollo Loco is a browser-based jump-and-run game. As the hero behind the action, you control the game logic, collect items, defeat enemies, and defeat the chicken boss.
@@ -118,4 +121,3 @@ Sengun Bilaloglu
 =======
 # el-pollo-loco
 El Pollo Loco is a fun 2D platformer game where players control a hero, overcome obstacles, and explore exciting levels. Developed using object-oriented programming and game development principles.
->>>>>>> 924465a0e3da929074edf696089501b71e646afc
