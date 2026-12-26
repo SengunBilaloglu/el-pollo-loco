@@ -22,18 +22,18 @@ class World {
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext("2d");
         this.canvas = canvas;
-        this.keyboard=keyboard;
+        this.keyboard = keyboard;
         this.draw();
         this.setWorld();
     }
 
-    setWorld(){
-        this.character.world=this;
+    setWorld() {
+        this.character.world = this;
     }
 
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        
+
         this.addObjectsToMap(this.backgroundObjects);
         this.addToMap(this.character);
         this.addObjectsToMap(this.enemies);
@@ -52,7 +52,16 @@ class World {
     }
 
     addToMap(movingObj) {
+        if (movingObj.otherDirection) {
+            this.ctx.save();
+            this.ctx.translate(movingObj.width, 0);
+            this.ctx.scale(-1, 1);
+            movingObj.x = movingObj.x * -1;
+        }
         this.ctx.drawImage(movingObj.img, movingObj.x, movingObj.y, movingObj.width, movingObj.height);
-
+        if (movingObj.otherDirection) {
+            movingObj.x = movingObj.x * -1;
+            this.ctx.restore();
+        }
     }
 }
