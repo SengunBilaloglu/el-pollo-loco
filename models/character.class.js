@@ -3,6 +3,7 @@ class Character extends MovableObject {
     height = 300;
     y = 130;
     world;
+    speed = 10;
 
     IMAGES_WALKING = [
         "./img/2_character_pepe/2_walk/W-21.png",
@@ -23,6 +24,19 @@ class Character extends MovableObject {
     animate() {
         setInterval(() => {
             if (this.world.keyboard.right) {
+                this.x += this.speed;
+            }
+            if (this.world.keyboard.left) {
+                this.x -= this.speed;
+            }
+
+        }, 1000 / 60);
+
+
+        setInterval(() => {
+            if ((this.world.keyboard.right)|| (this.world.keyboard.left)) {
+
+                //Walk animation
                 let i = this.currentImage % this.IMAGES_WALKING.length;
                 //i==0,1,2,3,4,5,6,0,1,2,3,4,5,6......
                 let path = this.IMAGES_WALKING[i];
