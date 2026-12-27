@@ -7,7 +7,14 @@ class MovableObject {
     imageCache = {};
     currentImage = 0;
     speed = 0.15;
-    otherDirection=false;
+    otherDirection = false;
+    speedY = 0;
+
+    applyGravity(){
+        setInterval(()=>{
+
+        },1000/25)
+    }
 
     //loadImage("./img/test.png")
     loadImage(path) {
@@ -37,11 +44,11 @@ class MovableObject {
         }, 1000 / 60)
     }
 
-    playAnimation(images){
+    playAnimation(images) {
         let i = this.currentImage % this.IMAGES_WALKING.length;
-                //i==0,1,2,3,4,5,6,0,1,2,3,4,5,6......
-                let path = images[i];
-                this.img = this.imageCache[path];
-                this.currentImage++;//am anfang ==0
+        //i==0,1,2,3,4,5,6,0,1,2,3,4,5,6......
+        let path = images[i];
+        this.img = this.imageCache[path];
+        this.currentImage++;//am anfang ==0
     }
 }
