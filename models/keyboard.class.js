@@ -1,7 +1,7 @@
 class Keyboard{
     left=false;
     right=false;
-    top=false;
+    up=false;
     bottom=false;
     space=false;
 }
