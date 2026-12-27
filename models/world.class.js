@@ -45,22 +45,26 @@ class World {
 
     addToMap(movingObj) {
         if (movingObj.otherDirection) {
-            this.ctx.save();
-            this.ctx.translate(movingObj.width, 0);
-            this.ctx.scale(-1, 1);
-            movingObj.x = movingObj.x * -1;
+            this.flipImage(movingObj);
         }
-        this.ctx.beginPath();
-        this.ctx.lineWidth = "5";
-        this.ctx.strokeStyle = "blue";
-        this.ctx.rect(movingObj.x, movingObj.y, movingObj.width, movingObj.height);
-        this.ctx.stroke();
 
         movingObj.draw(this.ctx);
-        
+        movingObj.drawFrame(this.ctx);
+
         if (movingObj.otherDirection) {
-            movingObj.x = movingObj.x * -1;
-            this.ctx.restore();
+            this.flipImageBack(movingObj);
         }
+    }
+
+    flipImage(movingObj) {
+        this.ctx.save();
+        this.ctx.translate(movingObj.width, 0);
+        this.ctx.scale(-1, 1);
+        movingObj.x = movingObj.x * -1;
+    }
+
+    flipImageBack(movingObj) {
+        movingObj.x = movingObj.x * -1;
+        this.ctx.restore();
     }
 }
