@@ -18,10 +18,11 @@ class Chicken extends MovableObject {
 
     animate() {
         setInterval(() => {
-            let i = this.currentImage % this.IMAGES_WALKING.length;
-            let path = this.IMAGES_WALKING[i];
-            this.img = this.imageCache[path];
-            this.currentImage++;//am anfang ==0
+            this.playAnimation(this.IMAGES_WALKING);
+            // let i = this.currentImage % this.IMAGES_WALKING.length;
+            // let path = this.IMAGES_WALKING[i];
+            // this.img = this.imageCache[path];
+            // this.currentImage++;//am anfang ==0
         }, 100);
         this.moveLeft();
     }

@@ -40,11 +40,7 @@ class Character extends MovableObject {
             if ((this.world.keyboard.right)|| (this.world.keyboard.left)) {
 
                 //Walk animation
-                let i = this.currentImage % this.IMAGES_WALKING.length;
-                //i==0,1,2,3,4,5,6,0,1,2,3,4,5,6......
-                let path = this.IMAGES_WALKING[i];
-                this.img = this.imageCache[path];
-                this.currentImage++;//am anfang ==0
+                this.playAnimation(this.IMAGES_WALKING);
             }
         }, 100);
     }
