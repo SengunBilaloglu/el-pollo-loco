@@ -23,10 +23,18 @@ class World {
         setInterval(() => {
             this.level.enemies.forEach((enemy) => {
                 if (this.character.isColliding(enemy)) {
-                    console.log("collusion with character", enemy);
+                    this.character.hit();
+                    console.log("collision with character, energy", this.character.energy);
                 }
             });
         }, 200);
+    }
+
+    hit(){
+        this.character.energy-=5;
+        if (this.energy<0) {
+            this.energy=0;
+        }
     }
 
     draw() {
