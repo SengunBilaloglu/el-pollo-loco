@@ -57,12 +57,9 @@ class Character extends MovableObject {
                 this.playAnimation(this.IMAGES_JUMPING);
             }
             else if ((this.world.keyboard.right) || (this.world.keyboard.left)) {
-
                 //Walk animation
                 this.playAnimation(this.IMAGES_WALKING);
             }
         }, 100);
-    }
-
-    
+    }    
 }
