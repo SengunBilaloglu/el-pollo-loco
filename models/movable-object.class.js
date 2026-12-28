@@ -10,7 +10,8 @@ class MovableObject {
     otherDirection = false;
     speedY = 0;
     acceleration = 2.5;
-    energy=100;
+    energy = 100;
+    lastHit = 0;
 
     applyGravity() {
         setInterval(() => {
@@ -54,7 +55,7 @@ class MovableObject {
     }
 
     playAnimation(images) {
-        let i = this.currentImage % this.IMAGES_WALKING.length;
+        let i = this.currentImage % images.length;
         //i==0,1,2,3,4,5,6,0,1,2,3,4,5,6......
         let path = images[i];
         this.img = this.imageCache[path];
@@ -83,14 +84,23 @@ class MovableObject {
             this.x < mo.x &&
             this.y < mo.y + mo.height
     }
-    hit(){
-        this.energy-=5;
-        if (this.energy<0) {
-            this.energy=0;
+    hit() {
+        this.energy -= 5;
+        if (this.energy < 0) {
+            this.energy = 0;
+        }
+        else {
+            this.lastHit = new Date().getTime(); //time in miliseconds
         }
     }
 
-    isDead(){
-        return this.energy==0;
+    isDead() {
+        return this.energy == 0;
+    }
+
+    isHurt() {
+        let timepassed = new Date().getTime() - this.lastHit;
+        timepassed = timepassed / 1000;       
+        return timepassed < 1;
     }
 }

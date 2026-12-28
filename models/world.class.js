@@ -24,13 +24,11 @@ class World {
             this.level.enemies.forEach((enemy) => {
                 if (this.character.isColliding(enemy)) {
                     this.character.hit();
-                    console.log("collision with character, energy", this.character.energy);
+                    // console.log("collision with character, energy", this.character.energy);
                 }
             });
         }, 200);
-    }
-
-    
+    }    
 
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
