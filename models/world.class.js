@@ -19,14 +19,14 @@ class World {
         this.character.world = this;
     }
 
-    checkCollisions(){
+    checkCollisions() {
         setInterval(() => {
-this.level.enemies.forEach((enemy)=>{
-    if (this.character.isColliding(enemy)) {
-        console.log("collusion with character",enemy);    
-    }
-});
-        },1000);
+            this.level.enemies.forEach((enemy) => {
+                if (this.character.isColliding(enemy)) {
+                    console.log("collusion with character", enemy);
+                }
+            });
+        }, 200);
     }
 
     draw() {
