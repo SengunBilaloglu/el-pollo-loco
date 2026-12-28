@@ -30,12 +30,7 @@ class World {
         }, 200);
     }
 
-    hit(){
-        this.character.energy-=5;
-        if (this.energy<0) {
-            this.energy=0;
-        }
-    }
+    
 
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
