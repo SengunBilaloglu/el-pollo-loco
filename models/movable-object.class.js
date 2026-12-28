@@ -1,11 +1,4 @@
 class MovableObject {
-    x = 120;
-    y = 280;
-    img;
-    height = 150;
-    width = 100;
-    imageCache = {};
-    currentImage = 0;
     speed = 0.15;
     otherDirection = false;
     speedY = 0;
@@ -26,21 +19,21 @@ class MovableObject {
         return this.y < 130;
     }
 
-    //loadImage("./img/test.png")
-    loadImage(path) {
-        this.img = new Image(); // this.img=document.getelementbyId("img") = <img>
-        this.img.src = path;
-    }
+    // //loadImage("./img/test.png")
+    // loadImage(path) {
+    //     this.img = new Image(); // this.img=document.getelementbyId("img") = <img>
+    //     this.img.src = path;
+    // }
 
     // @param {Array} arr - ["img/image1.png","img/image2...."]
 
-    loadImages(arr) {
-        arr.forEach((path) => {
-            let img = new Image();
-            img.src = path;
-            this.imageCache[path] = img;
-        });
-    }
+    // loadImages(arr) {
+    //     arr.forEach((path) => {
+    //         let img = new Image();
+    //         img.src = path;
+    //         this.imageCache[path] = img;
+    //     });
+    // }
 
     moveRight() {
         this.x += this.speed;
@@ -62,10 +55,10 @@ class MovableObject {
         this.currentImage++;//am anfang ==0
     }
 
-    draw(ctx) {
-        ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
+    // draw(ctx) {
+    //     ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
 
-    }
+    // }
 
     drawFrame(ctx) {
         if (this instanceof Character || this instanceof Chicken) {
