@@ -1,4 +1,6 @@
-class CollectableObject {
+class CollectableObject extends ThrowableObject {
+
+    
     constructor(parameters) {
         
     }

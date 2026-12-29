@@ -31,4 +31,7 @@ canvas {
     canvas{
         height: 100vh;
     }
+    #title{
+        display: none;
+    }
 }
