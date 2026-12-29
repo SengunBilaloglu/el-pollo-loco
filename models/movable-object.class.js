@@ -19,22 +19,6 @@ class MovableObject extends DrawableObject {
         return this.y < 130;
     }
 
-    // //loadImage("./img/test.png")
-    // loadImage(path) {
-    //     this.img = new Image(); // this.img=document.getelementbyId("img") = <img>
-    //     this.img.src = path;
-    // }
-
-    // @param {Array} arr - ["img/image1.png","img/image2...."]
-
-    // loadImages(arr) {
-    //     arr.forEach((path) => {
-    //         let img = new Image();
-    //         img.src = path;
-    //         this.imageCache[path] = img;
-    //     });
-    // }
-
     moveRight() {
         this.x += this.speed;
     }
