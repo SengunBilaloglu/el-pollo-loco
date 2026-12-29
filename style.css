@@ -2,6 +2,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin: 0;
     font-family: 'zabars',Arial, Helvetica, sans-serif;
     font-size: 32px;
     background-image: url('./img/bg.jpg');
@@ -19,18 +20,13 @@ body {
 canvas {
     background-color: black;
     display: block;
-}
-
-@media only screen and (max-width:720px){
-    canvas{
-        width: 100%;
-    }
+    width: auto;
+    height: auto;
+    max-width: 100vw;
+    max-height: 100vh;
 }
 
 @media only screen and (max-height:480px){
-    canvas{
-        height: 100vh;
-    }
     #title{
         display: none;
     }
