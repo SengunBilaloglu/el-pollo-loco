@@ -13,6 +13,7 @@ function init() {
 }
 
 window.addEventListener("keydown", (e) =>{
+    console.log(e);
     if (e.keyCode==39) {
         keyboard.right=true;
     }
@@ -27,6 +28,9 @@ window.addEventListener("keydown", (e) =>{
     }
     if (e.keyCode==32) {
         keyboard.space=true;
+    }
+    if (e.keyCode==68) {
+        keyboard.D=true;
     }
     console.log(e);
 })

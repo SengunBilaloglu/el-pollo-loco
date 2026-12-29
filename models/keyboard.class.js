@@ -4,4 +4,5 @@ class Keyboard{
     up=false;
     bottom=false;
     space=false;
+    D=false;
 }
